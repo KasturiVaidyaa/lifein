@@ -17,23 +17,24 @@ export default function DirectorsSection() {
             <span className="text-[11px] font-bold text-ink-subtle">01</span>
           </div>
           <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-            {t.directorsTitle}
+            {t.directors.title}
           </h2>
         </div>
 
         {/* Quote Box */}
         <div className="rounded-2xl bg-white border border-surface-border px-6 py-5 sm:px-8 sm:py-6 shadow-soft mb-10">
           <p className="text-sm sm:text-[15px] leading-relaxed text-ink-muted max-w-4xl">
-            At Lifein Multispeciality Hospital, we believe that quality healthcare should be
-            accessible to everyone. Our vision is to provide dependable medical care, modern
-            facilities and compassionate support to every patient. We remain committed to taking a
-            new chapter of healthcare forward in Rahuri.
+            {t.directors.quoteBox}
           </p>
         </div>
 
         {/* 3 Director Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {DIRECTORS.map((director) => {
+            const localized = t.directors.items[director.number] || {};
+            const designation = localized.designation || director.designation;
+            const bio = localized.bio || director.bio;
+            const placeholderLabel = localized.placeholderLabel || director.placeholderLabel;
             const hasPhoto = Boolean(director.photo && !failedPhotos[director.number]);
 
             return (
@@ -43,7 +44,7 @@ export default function DirectorsSection() {
                   {hasPhoto ? (
                     <img
                       src={director.photo}
-                      alt={`${director.name} — ${director.designation}`}
+                      alt={`${director.name} — ${designation}`}
                       onError={() =>
                         setFailedPhotos((prev) => ({ ...prev, [director.number]: true }))
                       }
@@ -56,20 +57,20 @@ export default function DirectorsSection() {
                       </div>
                       <span className="text-lg font-bold tracking-wide">{director.initials}</span>
                       <span className="mt-1 rounded-full bg-navy/35 px-3 py-1 text-[11px] font-medium text-white/90">
-                        {director.placeholderLabel}
+                        {placeholderLabel}
                       </span>
                     </div>
                   )}
                 </div>
 
-                {/* Caption Details */}
+                {/* Caption Details (Director proper name preserved) */}
                 <div className="mt-4">
                   <span className="block text-[11px] font-bold text-ink-subtle mb-1">
                     {director.number}
                   </span>
                   <h3 className="text-[15px] font-bold text-ink leading-snug">{director.name}</h3>
-                  <p className="text-xs font-semibold text-primary mt-0.5">{director.designation}</p>
-                  <p className="text-xs leading-relaxed text-ink-muted mt-2">{director.bio}</p>
+                  <p className="text-xs font-semibold text-primary mt-0.5">{designation}</p>
+                  <p className="text-xs leading-relaxed text-ink-muted mt-2">{bio}</p>
                 </div>
               </article>
             );

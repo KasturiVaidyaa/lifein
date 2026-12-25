@@ -25,13 +25,13 @@ export default function Navbar() {
           to="/"
           onClick={closeMenu}
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
-          aria-label="Lifein Multispeciality Hospital Home"
+          aria-label={t.nav.logoHomeAria}
         >
           <HospitalLogo variant="light" />
         </Link>
 
-        {/* Desktop Center Navigation (strictly matching PDF) */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        {/* Desktop Center Navigation */}
+        <nav className="hidden md:flex items-center gap-8" aria-label={t.nav.mainNavAria}>
           <NavLink
             to="/"
             end
@@ -43,7 +43,7 @@ export default function Navbar() {
           >
             {({ isActive }) => (
               <>
-                {t.home}
+                {t.nav.home}
                 {isActive && (
                   <span className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-primary" />
                 )}
@@ -57,7 +57,7 @@ export default function Navbar() {
               isAboutActive ? 'text-primary' : 'text-ink-muted hover:text-ink'
             }`}
           >
-            {t.aboutUs}
+            {t.nav.aboutUs}
             {isAboutActive && (
               <span className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-primary" />
             )}
@@ -72,7 +72,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <Calendar className="h-4 w-4" />
-            <span>{t.bookAppointment}</span>
+            <span>{t.nav.bookAppointment}</span>
           </button>
         </div>
 
@@ -82,7 +82,7 @@ export default function Navbar() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           className="inline-flex md:hidden items-center justify-center rounded-lg border border-surface-border p-2 text-ink hover:bg-surface-tint transition"
           aria-expanded={mobileMenuOpen}
-          aria-label="Toggle navigation menu"
+          aria-label={t.nav.toggleMenuAria}
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -91,7 +91,7 @@ export default function Navbar() {
       {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-surface-border bg-white shadow-card">
-          <nav className="flex flex-col px-4 py-4 space-y-1" aria-label="Mobile navigation">
+          <nav className="flex flex-col px-4 py-4 space-y-1" aria-label={t.nav.mobileNavAria}>
             <NavLink
               to="/"
               end
@@ -102,7 +102,7 @@ export default function Navbar() {
                 }`
               }
             >
-              {t.home}
+              {t.nav.home}
             </NavLink>
             <Link
               to="/about"
@@ -111,21 +111,21 @@ export default function Navbar() {
                 isAboutActive ? 'bg-primary-light text-primary' : 'text-ink-muted hover:bg-slate-50'
               }`}
             >
-              {t.aboutUs}
+              {t.nav.aboutUs}
             </Link>
             <Link
               to="/#facilities"
               onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-slate-50 transition"
             >
-              Medical Facilities
+              {t.nav.medicalFacilities}
             </Link>
             <Link
               to="/#departments"
               onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-slate-50 transition"
             >
-              Departments
+              {t.nav.departments}
             </Link>
             <Link
               to="/insurance"
@@ -136,7 +136,7 @@ export default function Navbar() {
                   : 'text-ink-muted hover:bg-slate-50'
               }`}
             >
-              Cashless Insurance &amp; TPA Desk
+              {t.nav.cashlessInsuranceTpa}
             </Link>
             <Link
               to="/reels"
@@ -147,7 +147,7 @@ export default function Navbar() {
                   : 'text-ink-muted hover:bg-slate-50'
               }`}
             >
-              Instagram Reels
+              {t.nav.instagramReels}
             </Link>
 
             <div className="pt-3 mt-2 border-t border-surface-border flex flex-col gap-2">
@@ -160,14 +160,16 @@ export default function Navbar() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark transition"
               >
                 <Calendar className="h-4 w-4" />
-                <span>{t.bookAppointment}</span>
+                <span>{t.nav.bookAppointment}</span>
               </button>
               <a
                 href={`tel:${HOSPITAL_INFO.emergencyHelpline}`}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition"
               >
                 <Phone className="h-4 w-4" />
-                <span>Emergency: {HOSPITAL_INFO.emergencyHelpline}</span>
+                <span>
+                  {t.nav.emergencyPrefix} {HOSPITAL_INFO.emergencyHelpline}
+                </span>
               </a>
             </div>
           </nav>

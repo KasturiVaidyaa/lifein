@@ -16,11 +16,11 @@ export default function Footer() {
               <HospitalLogo variant="dark" />
             </Link>
             <p className="text-[13px] leading-relaxed text-slate-300 max-w-sm">
-              {HOSPITAL_INFO.address}.
+              {t.brand.address}.
             </p>
             {HOSPITAL_INFO.email && (
               <p className="text-[13px] text-slate-300">
-                Email:{' '}
+                {t.contact.emailLabel}{' '}
                 <a
                   href={`mailto:${HOSPITAL_INFO.email}`}
                   className="text-white underline-offset-2 hover:underline"
@@ -34,11 +34,11 @@ export default function Footer() {
           {/* Column 2: Contact & Appointments */}
           <div className="md:col-span-4 space-y-3">
             <h3 className="text-sm font-bold text-white tracking-wide">
-              {t.contactAndAppointments}
+              {t.footer.contactAndAppointments}
             </h3>
             <div className="space-y-2.5 text-[13px]">
               <div>
-                <p className="text-slate-400 text-xs mb-1">{t.emergencyAndGeneral}</p>
+                <p className="text-slate-400 text-xs mb-1">{t.footer.emergencyAndGeneral}</p>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-white">
                   {HOSPITAL_INFO.enquiryPhones.map((phone, index) => (
                     <span key={phone} className="inline-flex items-center gap-2">
@@ -56,7 +56,7 @@ export default function Footer() {
                 </div>
               </div>
               <div>
-                <p className="text-slate-400 text-xs mb-1">{t.appointmentDesk}:</p>
+                <p className="text-slate-400 text-xs mb-1">{t.footer.appointmentDesk}</p>
                 <a
                   href={`tel:${HOSPITAL_INFO.appointmentDesk}`}
                   className="font-semibold text-white hover:text-orange-300 transition-colors"
@@ -69,36 +69,36 @@ export default function Footer() {
 
           {/* Column 3: Quick Links */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-white tracking-wide">{t.quickLinks}</h3>
+            <h3 className="text-sm font-bold text-white tracking-wide">{t.footer.quickLinks}</h3>
             <ul className="space-y-1.5 text-[13px] text-slate-300">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
-                  {t.home}
+                  {t.footer.home}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
-                  {t.aboutUs}
+                  {t.footer.aboutUs}
                 </Link>
               </li>
               <li>
                 <Link to="/#facilities" className="hover:text-white transition-colors">
-                  Medical Facilities
+                  {t.footer.medicalFacilities}
                 </Link>
               </li>
               <li>
                 <Link to="/#departments" className="hover:text-white transition-colors">
-                  Departments
+                  {t.footer.departments}
                 </Link>
               </li>
               <li>
                 <Link to="/insurance" className="hover:text-white transition-colors">
-                  Cashless Insurance
+                  {t.footer.cashlessInsurance}
                 </Link>
               </li>
               <li>
                 <Link to="/reels" className="hover:text-white transition-colors">
-                  Hospital Reels
+                  {t.footer.hospitalReels}
                 </Link>
               </li>
             </ul>
@@ -110,7 +110,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
-                Instagram
+                {t.footer.instagram}
               </a>
               <a
                 href={HOSPITAL_INFO.socialLinks.facebook}
@@ -118,7 +118,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
-                Facebook
+                {t.footer.facebook}
               </a>
               <a
                 href={HOSPITAL_INFO.socialLinks.googleMaps}
@@ -126,7 +126,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
-                Google Maps
+                {t.footer.googleMaps}
               </a>
             </div>
           </div>
@@ -134,8 +134,8 @@ export default function Footer() {
 
         {/* Bottom Copyright Row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-          <p>{HOSPITAL_INFO.copyright}</p>
-          <p>{HOSPITAL_INFO.footerTagline}</p>
+          <p>{t.brand.copyright}</p>
+          <p>{t.brand.footerTagline}</p>
         </div>
       </div>
     </footer>

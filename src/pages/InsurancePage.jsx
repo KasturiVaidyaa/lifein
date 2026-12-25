@@ -3,9 +3,6 @@ import CashlessInsurancePanel from '../components/CashlessInsurancePanel';
 import EmergencyMapBand from '../components/EmergencyMapBand';
 import { useLanguage } from '../context/LanguageContext';
 
-/**
- * Dedicated standalone route for PDF Page 4 — Cashless Insurance & TPA Desk.
- */
 export default function InsurancePage() {
   const navigate = useNavigate();
   const { t } = useLanguage();
@@ -21,11 +18,11 @@ export default function InsurancePage() {
                 <span className="text-[11px] font-bold text-ink-subtle">04</span>
               </div>
               <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-                {t.completeCareTitle}
+                {t.completeCare.title}
               </h1>
             </div>
             <p className="text-xs sm:text-sm text-ink-muted max-w-sm md:text-right">
-              {t.completeCareSubtitle}
+              {t.completeCare.subtitle}
             </p>
           </div>
 

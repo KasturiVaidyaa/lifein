@@ -35,14 +35,9 @@ import { useAppointment } from '../context/AppointmentContext';
 import CashlessInsurancePanel from '../components/CashlessInsurancePanel';
 import EmergencyMapBand from '../components/EmergencyMapBand';
 
-// Icon helper for facilities strip
 function FacilityIcon({ name, accent }) {
   const colorClass =
-    accent === 'orange'
-      ? 'text-accent'
-      : accent === 'navy'
-      ? 'text-navy'
-      : 'text-primary';
+    accent === 'orange' ? 'text-accent' : accent === 'navy' ? 'text-navy' : 'text-primary';
   const cls = `h-5 w-5 ${colorClass}`;
 
   switch (name) {
@@ -62,7 +57,6 @@ function FacilityIcon({ name, accent }) {
   }
 }
 
-// Icon helper for department card header bars
 function DepartmentIcon({ name }) {
   const cls = 'h-4 w-4 text-white shrink-0';
   switch (name) {
@@ -103,19 +97,18 @@ const FACILITY_TOP_BAR = {
 };
 
 export default function HomePage() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { openAppointmentModal } = useAppointment();
   const [showInsuranceDetails, setShowInsuranceDetails] = useState(false);
 
   return (
     <div className="bg-white">
-      {/* ======================= HERO SECTION (Page 1) ======================= */}
+      {/* ======================= HERO SECTION ======================= */}
       <section className="relative overflow-hidden bg-white border-b border-surface-border">
-        {/* Background Doctor Image on Right Side fading softly into pure white */}
         <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[68%] lg:w-[62%]">
           <img
             src="/images/hero-doctor.jpg"
-            alt="Doctor wearing white coat and stethoscope"
+            alt={t.hero.doctorImageAlt}
             className="h-full w-full object-cover object-right md:object-center opacity-25 md:opacity-95"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/10 md:via-white/60 md:to-transparent" />
@@ -125,20 +118,18 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
           <div className="max-w-xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-3">
-              {t.heroEyebrow}
+              {t.hero.eyebrow}
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15] text-ink">
-              Your Health.{' '}
-              <span className="text-primary">Lifein&apos;s</span>{' '}
-              <span className="text-accent">Priority.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.18] text-ink">
+              {t.hero.titleStart}{' '}
+              <span className="text-primary">{t.hero.titleBlue}</span>{' '}
+              <span className="text-accent">{t.hero.titleOrange}</span>
             </h1>
 
-            {/* REQUIRED UPDATED TAGLINE */}
             <p className="mt-5 text-sm sm:text-[15px] leading-relaxed text-ink-muted max-w-md">
-              {t.heroTagline}
+              {t.hero.tagline}
             </p>
 
-            {/* Primary & Secondary CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
@@ -146,21 +137,20 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-dark"
               >
                 <Calendar className="h-4 w-4" />
-                <span>{t.bookAppointment}</span>
+                <span>{t.hero.bookAppointment}</span>
               </button>
 
               <Link
                 to="/#departments"
                 className="inline-flex items-center gap-2 rounded-full border border-accent bg-white/90 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-accent-peach"
               >
-                <span>{t.exploreDepartments}</span>
+                <span>{t.hero.exploreDepartments}</span>
                 <ArrowDown className="h-4 w-4 text-accent" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Subtle ECG Line along bottom of hero matching PDF */}
         <svg
           viewBox="0 0 1440 44"
           className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-9 text-slate-200/80"
@@ -186,7 +176,7 @@ export default function HomePage() {
                 to={item.to}
                 className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-white px-4 py-2 text-xs font-semibold text-ink shadow-soft transition hover:border-primary hover:text-primary"
               >
-                <span>{lang === 'mr' ? item.labelMr : item.label}</span>
+                <span>{t.hero.quickLinks[item.to] || item.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-ink-subtle" />
               </Link>
             ))}
@@ -196,7 +186,7 @@ export default function HomePage() {
               onClick={() => openAppointmentModal('')}
               className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-accent-hover"
             >
-              <span>{t.bookVisit}</span>
+              <span>{t.hero.bookVisit}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -208,15 +198,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              {t.emergencyTitle}
+              {t.emergency.title}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-blue-100">{t.emergencySubtitle}</p>
+            <p className="mt-1 text-xs sm:text-sm text-blue-100">{t.emergency.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <div className="text-left md:text-right">
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-100">
-                {t.emergencyHelpline}
+                {t.emergency.helpline}
               </span>
               <a
                 href={`tel:${HOSPITAL_INFO.emergencyHelpline}`}
@@ -230,7 +220,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-hover"
             >
               <Phone className="h-4 w-4" />
-              <span>{t.callNow}</span>
+              <span>{t.emergency.callNow}</span>
             </a>
           </div>
         </div>
@@ -246,15 +236,14 @@ export default function HomePage() {
                 <span className="text-[11px] font-bold text-ink-subtle">01</span>
               </div>
               <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-                {t.facilitiesTitle}
+                {t.facilities.title}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-ink-muted max-w-sm md:text-right">
-              {t.facilitiesSubtitle}
+              {t.facilities.subtitle}
             </p>
           </div>
 
-          {/* 6-column divided grid matching Page 1 */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-surface-border">
             {FACILITIES.map((facility, idx) => (
               <div
@@ -278,7 +267,7 @@ export default function HomePage() {
                     facility.isPlaceholder ? 'text-ink-muted' : 'text-ink'
                   }`}
                 >
-                  {facility.title}
+                  {t.facilities.items[facility.id] || facility.title}
                 </h3>
               </div>
             ))}
@@ -286,7 +275,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ======================= SECTION 02: DEPARTMENTS (Pages 1 & 2) ======================= */}
+      {/* ======================= SECTION 02: DEPARTMENTS ======================= */}
       <section id="departments" className="bg-surface-tint py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -296,58 +285,62 @@ export default function HomePage() {
                 <span className="text-[11px] font-bold text-ink-subtle">02</span>
               </div>
               <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-                {t.departmentsTitle}
+                {t.departments.title}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-ink-muted max-w-sm md:text-right">
-              {t.departmentsSubtitle}
+              {t.departments.subtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {DEPARTMENTS.map((dept) => (
-              <article
-                key={dept.slug}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-surface-border shadow-soft transition hover:shadow-card"
-              >
-                {/* Colored Department Header Strip */}
-                <div
-                  className={`flex items-center gap-2.5 px-5 py-3 text-white ${
-                    HEADER_BG[dept.headerColor]
-                  }`}
+            {DEPARTMENTS.map((dept) => {
+              const localized = t.departments.items[dept.slug] || {};
+              const name = localized.name || dept.name;
+              const subtitle = localized.subtitle || dept.subtitle;
+              const credentials = localized.credentials || dept.credentials;
+              const description = localized.description || dept.description;
+
+              return (
+                <article
+                  key={dept.slug}
+                  className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-surface-border shadow-soft transition hover:shadow-card"
                 >
-                  <DepartmentIcon name={dept.icon} />
-                  <h3 className="text-xs font-bold uppercase tracking-wider">{dept.name}</h3>
-                </div>
-
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h4 className="text-[15px] font-bold text-primary">{dept.subtitle}</h4>
-                  <p className="mt-1 text-[11px] font-medium text-ink-subtle">
-                    {dept.credentials}
-                  </p>
-                  <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-ink-muted flex-1">
-                    {dept.description}
-                  </p>
-
-                  <div className="mt-5 pt-3 border-t border-surface-border/70 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-ink-subtle">{dept.number}</span>
-                    <Link
-                      to={`/departments/${dept.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark transition group-hover:translate-x-0.5"
-                    >
-                      <span>Explore</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                  <div
+                    className={`flex items-center gap-2.5 px-5 py-3 text-white ${
+                      HEADER_BG[dept.headerColor]
+                    }`}
+                  >
+                    <DepartmentIcon name={dept.icon} />
+                    <h3 className="text-xs font-bold uppercase tracking-wider">{name}</h3>
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <h4 className="text-[15px] font-bold text-primary">{subtitle}</h4>
+                    <p className="mt-1 text-[11px] font-medium text-ink-subtle">{credentials}</p>
+                    <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-ink-muted flex-1">
+                      {description}
+                    </p>
+
+                    <div className="mt-5 pt-3 border-t border-surface-border/70 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-ink-subtle">{dept.number}</span>
+                      <Link
+                        to={`/departments/${dept.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark transition group-hover:translate-x-0.5"
+                      >
+                        <span>{t.departments.explore}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ======================= SECTION 03: GOVT. HEALTH SCHEMES (Page 2) ======================= */}
+      {/* ======================= SECTION 03: GOVT. HEALTH SCHEMES ======================= */}
       <section id="schemes" className="bg-accent-peach py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-white border border-accent-peachBorder border-t-4 border-t-accent p-6 sm:p-9 shadow-card">
@@ -357,14 +350,14 @@ export default function HomePage() {
             </div>
 
             <h2 className="text-xl sm:text-[26px] font-extrabold tracking-tight text-ink leading-snug">
-              {t.schemesTitlePrefix}{' '}
+              {t.schemes.titlePrefix}{' '}
               <span className="block sm:inline text-accent underline decoration-accent/40 decoration-2 underline-offset-4">
-                {t.schemesTitleAccent}
+                {t.schemes.titleAccent}
               </span>
             </h2>
 
             <p className="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed max-w-2xl">
-              {t.schemesSubtitle}
+              {t.schemes.subtitle}
             </p>
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -389,7 +382,7 @@ export default function HomePage() {
                     <div>
                       <h3 className="text-sm font-bold text-ink">{scheme.code}</h3>
                       <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                        {scheme.description}
+                        {t.schemes.items[scheme.id] || scheme.description}
                       </p>
                     </div>
                   </div>
@@ -400,7 +393,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ======================= SECTION 04: COMPLETE CARE (Page 2 & Page 4) ======================= */}
+      {/* ======================= SECTION 04: COMPLETE CARE ======================= */}
       <section id="complete-care" className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
@@ -410,19 +403,17 @@ export default function HomePage() {
                 <span className="text-[11px] font-bold text-ink-subtle">04</span>
               </div>
               <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-                {t.completeCareTitle}
+                {t.completeCare.title}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-ink-muted max-w-sm md:text-right">
-              {t.completeCareSubtitle}
+              {t.completeCare.subtitle}
             </p>
           </div>
 
           {showInsuranceDetails ? (
-            /* Expanded Page 4 View */
             <CashlessInsurancePanel onBack={() => setShowInsuranceDetails(false)} />
           ) : (
-            /* Default 3-Card Row (Page 2) */
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 01: Cashless Insurance Support */}
               <article className="flex flex-col rounded-2xl bg-white border-2 border-primary/80 p-6 shadow-soft transition hover:shadow-card">
@@ -432,10 +423,9 @@ export default function HomePage() {
                   </div>
                   <span className="text-[11px] font-bold text-ink-subtle">01</span>
                 </div>
-                <h3 className="text-base font-bold text-ink">Cashless Insurance Support</h3>
+                <h3 className="text-base font-bold text-ink">{t.completeCare.card1Title}</h3>
                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-ink-muted flex-1">
-                  Dedicated TPA and health insurance desk for smooth cashless hospitalisation and
-                  claim assistance.
+                  {t.completeCare.card1Desc}
                 </p>
                 <div className="mt-5 flex items-center justify-between gap-3">
                   <button
@@ -443,14 +433,14 @@ export default function HomePage() {
                     onClick={() => setShowInsuranceDetails(true)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark transition"
                   >
-                    <span>View Insurance</span>
+                    <span>{t.completeCare.viewInsurance}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                   <Link
                     to="/insurance"
                     className="text-[11px] font-medium text-ink-subtle hover:text-primary transition"
                   >
-                    Full Page
+                    {t.completeCare.fullPage}
                   </Link>
                 </div>
               </article>
@@ -463,9 +453,9 @@ export default function HomePage() {
                   </div>
                   <span className="text-[11px] font-bold text-blue-100">02</span>
                 </div>
-                <h3 className="text-base font-bold text-white">24×7 Emergency Support</h3>
+                <h3 className="text-base font-bold text-white">{t.completeCare.card2Title}</h3>
                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-blue-100 flex-1">
-                  Immediate medical assistance for accidents and emergencies.
+                  {t.completeCare.card2Desc}
                 </p>
                 <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-2">
                   <a
@@ -479,7 +469,7 @@ export default function HomePage() {
                     href={`tel:${HOSPITAL_INFO.emergencyHelpline}`}
                     className="text-xs font-semibold text-white underline-offset-2 hover:underline"
                   >
-                    {t.callNow}
+                    {t.emergency.callNow}
                   </a>
                 </div>
               </article>
@@ -492,10 +482,9 @@ export default function HomePage() {
                   </div>
                   <span className="text-[11px] font-bold text-accent/80">03</span>
                 </div>
-                <h3 className="text-base font-bold text-ink">Government Healthcare Support</h3>
+                <h3 className="text-base font-bold text-ink">{t.completeCare.card3Title}</h3>
                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-ink-muted flex-1">
-                  Free treatment and medicines for eligible patients under applicable government
-                  schemes.
+                  {t.completeCare.card3Desc}
                 </p>
               </article>
             </div>
@@ -503,20 +492,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ======================= SCHEDULE YOUR CONSULTATION (Page 3) ======================= */}
+      {/* ======================= SCHEDULE YOUR CONSULTATION ======================= */}
       <section className="bg-surface-tint border-y border-surface-border">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-9 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
-              {t.scheduleTitle}
+              {t.schedule.title}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-ink-muted">{t.scheduleSubtitle}</p>
+            <p className="mt-1 text-xs sm:text-sm text-ink-muted">{t.schedule.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <div className="text-left md:text-right">
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
-                {t.appointmentDesk}
+                {t.schedule.appointmentDesk}
               </span>
               <a
                 href={`tel:${HOSPITAL_INFO.appointmentDesk}`}
@@ -532,13 +521,13 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-hover"
             >
               <Calendar className="h-4 w-4" />
-              <span>{t.bookAppointment}</span>
+              <span>{t.schedule.bookAppointment}</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* ======================= SECTION 05: WE'RE HERE TO HELP (Page 3) ======================= */}
+      {/* ======================= SECTION 05: WE'RE HERE TO HELP ======================= */}
       <section id="contact" className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
@@ -547,20 +536,19 @@ export default function HomePage() {
               <span className="text-[11px] font-bold text-ink-subtle">05</span>
             </div>
             <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">
-              {t.contactTitle}
+              {t.contact.title}
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-ink-muted">{t.contactSubtitle}</p>
+            <p className="mt-1.5 text-xs sm:text-sm text-ink-muted">{t.contact.subtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 pt-2 border-t border-surface-border">
-            {/* Left: Find Us */}
             <div className="pt-6 space-y-3">
               <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">
-                {t.findUs}
+                {t.contact.findUs}
               </p>
-              <h3 className="text-base font-bold text-ink">{HOSPITAL_INFO.name}</h3>
+              <h3 className="text-base font-bold text-ink">{t.brand.name}</h3>
               <p className="text-xs sm:text-sm leading-relaxed text-ink-muted max-w-sm">
-                {HOSPITAL_INFO.address}.
+                {t.brand.address}.
               </p>
               <a
                 href={HOSPITAL_INFO.googleMapsUrl}
@@ -569,18 +557,17 @@ export default function HomePage() {
                 className="inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-primary hover:underline"
               >
                 <MapPin className="h-4 w-4" />
-                <span>{t.getDirections}</span>
+                <span>{t.contact.getDirections}</span>
               </a>
             </div>
 
-            {/* Right: Contact */}
             <div className="pt-6 space-y-5 md:border-l md:border-surface-border md:pl-12">
               <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">
-                {t.contact}
+                {t.contact.contact}
               </p>
 
               <div>
-                <p className="text-xs text-ink-subtle mb-1.5">{t.hospitalEnquiries}</p>
+                <p className="text-xs text-ink-subtle mb-1.5">{t.contact.hospitalEnquiries}</p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:text-base font-bold text-ink">
                   {HOSPITAL_INFO.enquiryPhones.map((phone) => (
                     <a
@@ -595,7 +582,7 @@ export default function HomePage() {
               </div>
 
               <div>
-                <p className="text-xs text-ink-subtle mb-1">{t.appointmentDesk}</p>
+                <p className="text-xs text-ink-subtle mb-1">{t.contact.appointmentDesk}</p>
                 <a
                   href={`tel:${HOSPITAL_INFO.appointmentDesk}`}
                   className="text-lg sm:text-xl font-extrabold text-accent hover:text-accent-hover transition-colors"
@@ -608,7 +595,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Shared Map Band */}
       <EmergencyMapBand />
     </div>
   );
