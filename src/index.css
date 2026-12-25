@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle scrollbar hiding for horizontal reel carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Section eyebrow line matching PDF */
+.eyebrow-line {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background-color: #F56A00;
+  border-radius: 9999px;
+}
+
+.eyebrow-line-blue {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background-color: #0062E3;
+  border-radius: 9999px;
+}
+
+/* Smooth accordion transitions for gallery strip */
+.gallery-card {
+  transition: flex-grow 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
